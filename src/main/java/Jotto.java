@@ -1,6 +1,7 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 /**
@@ -24,8 +25,46 @@ public class Jotto {
     {
         readWord();
     }
-    public boolean pickWord();
-    public String showWordList();
+    public boolean pickWord()
+    {
+        if(wordList.isEmpty())
+        {
+            return false;
+        }
+        Random random = new Random();
+        int rando = random.nextInt(wordList.size());
+        currentWord = wordList.get(rando);
+
+        if(playWords.contains(currentWord))
+        {
+            if(playWords.size() == wordList.size())
+            {
+                System.out.println("You've guessed them all!");
+                return false;
+            }
+            return pickWord();
+        }
+        if(!playWords.contains(currentWord))
+        {
+            playWords.add(currentWord);
+        }
+        if(DEBUG)
+        {
+            System.out.println("Current word: "+ currentWord);
+        }
+        return true;
+    }
+    public String showWordList()
+    {
+        StringBuilder myList = new StringBuilder("Current word list\n");
+        for(String word : wordList)
+        {
+            myList.append(word);
+            myList.append("\n");
+        }
+        String ls = myList.toString();
+        return ls;
+    }
     public ArrayList<String> showPlayerGuesses();
     public void playerGuessScores(ArrayList<String> a);
     public void setCurrentWord(String a);
